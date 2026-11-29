@@ -1,0 +1,49 @@
+   Compiling fcm_push_scheduler v0.1.0 (/mnt/samsung/RUST/fcm_push_scheduler_v2/fcm_push_scheduler)
+warning: field `retry_count` is never read
+  --> src/db.rs:14:9
+   |
+ 8 | pub struct DbPushTask {
+   |            ---------- field in this struct
+...
+14 |     pub retry_count: i32,
+   |         ^^^^^^^^^^^
+   |
+note: `retry_count` is used in the expansion of the derive macro `Debug`, but this is intentionally ignored during dead code analysis
+  --> src/db.rs:7:10
+   |
+ 7 | #[derive(Debug, Clone, FromRow)]
+   |          ^^^^^
+note: `retry_count` is used in the expansion of the derive macro `Clone`, but this is intentionally ignored during dead code analysis
+  --> src/db.rs:7:17
+   |
+ 7 | #[derive(Debug, Clone, FromRow)]
+   |                 ^^^^^
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `send_at` is never read
+  --> src/push_scheduler.rs:44:9
+   |
+40 | pub struct ScheduledPush {
+   |            ------------- field in this struct
+...
+44 |     pub send_at: DateTime<Utc>,
+   |         ^^^^^^^
+   |
+note: `send_at` is used in the expansion of the derive macro `Clone`, but this is intentionally ignored during dead code analysis
+  --> src/push_scheduler.rs:39:10
+   |
+39 | #[derive(Clone, Debug)]
+   |          ^^^^^
+note: `send_at` is used in the expansion of the derive macro `Debug`, but this is intentionally ignored during dead code analysis
+  --> src/push_scheduler.rs:39:17
+   |
+39 | #[derive(Clone, Debug)]
+   |                 ^^^^^
+
+warning: `fcm_push_scheduler` (bin "fcm_push_scheduler") generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.55s
+     Running `target/debug/fcm_push_scheduler`
+Error: DATABASE_URL must be set
+
+Caused by:
+    environment variable not found
